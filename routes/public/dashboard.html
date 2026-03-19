@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+</head>
+
+<body class="container mt-5">
+
+<h3>CRUD de Libros - Librería</h3>
+
+
+<input type="hidden" id="id">
+
+<div class="row">
+  <div class="col-md-6">
+    <input id="titulo" class="form-control mb-2" placeholder="Título del Libro">
+    <input id="autor" class="form-control mb-2" placeholder="Autor">
+    <input id="isbn" class="form-control mb-2" placeholder="ISBN">
+    <input id="año" class="form-control mb-2" placeholder="Año de Publicación" type="number">
+  </div>
+  <div class="col-md-6">
+    <input id="precio" class="form-control mb-2" placeholder="Precio" type="number" step="0.01">
+    <input id="cantidad" class="form-control mb-2" placeholder="Cantidad en Stock" type="number">
+    <input id="editorial" class="form-control mb-2" placeholder="Editorial">
+    <input id="genero" class="form-control mb-2" placeholder="Género">
+  </div>
+</div>
+
+<button onclick="guardar()" class="btn btn-success">Guardar Libro</button>
+<button onclick="actualizar()" class="btn btn-warning">Actualizar Libro</button>
+<button onclick="limpiar()" class="btn btn-secondary">Limpiar</button>
+
+<hr class="my-4">
+
+<div class="row mb-3">
+  <div class="col-md-8">
+    <input id="busqueda" class="form-control" placeholder="Buscar libros por título, autor, ISBN, editorial o género...">
+  </div>
+  <div class="col-md-4">
+    <button onclick="buscar()" class="btn btn-info me-2">Buscar</button>
+    <button onclick="cargar()" class="btn btn-secondary">Mostrar Todos</button>
+  </div>
+</div>
+
+<hr>
+
+<table class="table table-bordered">
+
+<thead class="table-dark">
+<tr>
+<th>ID</th>
+<th>Título</th>
+<th>Autor</th>
+<th>ISBN</th>
+<th>Año</th>
+<th>Precio</th>
+<th>Cantidad</th>
+<th>Editorial</th>
+<th>Género</th>
+<th>Acciones</th>
+</tr>
+</thead>
+
+<tbody id="tabla"></tbody>
+
+</table>
+
+<hr>
+
+<h4>Reporte de Libros por Género</h4>
+
+<canvas id="grafico"></canvas>
+
+<div id="reporte">
+
+<h4>Reporte Completo de Libros</h4>
+
+<table class="table table-bordered">
+
+<thead class="table-dark">
+<tr>
+<th>ID</th>
+<th>Título</th>
+<th>Autor</th>
+<th>ISBN</th>
+<th>Año</th>
+<th>Precio</th>
+<th>Cantidad</th>
+<th>Editorial</th>
+<th>Género</th>
+</tr>
+</thead>
+
+<tbody id="tabla-reporte"></tbody>
+
+</table>
+
+</div>
+
+<button class="btn btn-danger mt-3" onclick="exportarPDF()">
+Exportar Reporte a PDF
+</button>
+
+<script src="js/crud.js?v=3"></script>
+<script src="js/reporte.js?v=3"></script>
+
+</body>
+
+</html>
